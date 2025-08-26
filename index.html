@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alabama A&M Women's Soccer - Bulldogs</title>
+    
+    <!-- Meta tags for SEO -->
+    <meta name="description" content="Stay updated with Alabama A&M Bulldogs Women's Soccer team live scores, lineup, player stats, and announcements. Real-time match updates and team information.">
+    <meta name="keywords" content="Alabama A&M, AAMU, Soccer, Women's Soccer, Bulldogs, SWAC, Live Scores, College Soccer">
+    <meta name="author" content="Alabama A&M University Athletics">
+    
+    <!-- Open Graph tags -->
+    <meta property="og:title" content="Alabama A&M Women's Soccer - Bulldogs">
+    <meta property="og:description" content="Follow AAMU Bulldogs Women's Soccer with live updates, scores, and team news">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="/images/og-image.png">
+    
+    <!-- PWA manifest -->
+    <link rel="manifest" href="/manifest.json">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/icon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/icon-16x16.png">
+    <link rel="apple-touch-icon" href="/images/icon-180x180.png">
+    
+    <!-- Theme colors -->
+    <meta name="theme-color" content="#800020">
+    <meta name="msapplication-TileColor" content="#800020">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-maroon: #800020;
+            --primary-black: #1a1a1a;
+            --accent-white: #ffffff;
+            --light-gray: #f5f5f5;
+            --border-gray: #ddd;
+            --success-green: #28a745;
+            --warning-yellow: #ffc107;
+            --danger-red: #dc3545;
+            --shadow: 0 2px 10px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, var(--primary-maroon) 0%, var(--primary-black) 100%);
+            min-height: 100vh;
+            color: var(--primary-black);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .header {
+            background: linear-gradient(45deg, var(--primary-maroon), var(--primary-black));
+            color: white;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: clamp(1.8em, 4vw, 2.5em);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header .subtitle {
+            font-size: clamp(1em, 2.5vw, 1.2em);
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .admin-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9em;
+        }
+
+        .admin-toggle:hover {
+            background: white;
+            color: var(--primary-maroon);
+            transform: translateY(-1px);
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: var(--light-gray);
+            border-bottom: 3px solid var(--primary-maroon);
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .nav-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 15px 20px;
+            text-align: center;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: clamp(0.9em, 2vw, 1em);
+            color: var(--primary-black);
+            transition: var(--transition);
+            white-space: nowrap;
+            min-width: 120px;
+            position: relative;
+        }
+
+        .nav-tab:hover {
+            background: rgba(128, 0, 32, 0.1);
+        }
+
+        .nav-tab.active {
+            background: var(--primary-maroon);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--primary-black);
+        }
+
+        .tab-content {
+            display: none;
+            padding: 20px;
+            min-height: 60vh;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .match-card {
+            background: white;
+            border: 2px solid var(--border-gray);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .match-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-maroon), var(--primary-black));
+        }
+
+        .match-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .match-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .team-logos {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: clamp(1.2em, 3vw, 1.5em);
+            font-weight: bold;
+        }
+
+        .logo {
+            width: clamp(40px, 8vw, 50px);
+            height: clamp(40px, 8vw, 50px);
+            background: linear-gradient(45deg, var(--primary-maroon), var(--primary-black));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: clamp(0.8em, 2vw, 1em);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .score {
+            font-size: clamp(1.5em, 4vw, 2em);
+            font-weight: bold;
+            color: var(--primary-maroon);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .match-status {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: white;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-live { 
+            background: var(--danger-red); 
+            animation: pulse 2s infinite; 
+            box-shadow: 0 0 10px rgba(220, 53, 69, 0.3);
+        }
+        .status-upcoming { background: var(--primary-maroon); }
+        .status-finished { background: var(--success-green); }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+
+        .live-updates {
+            background: linear-gradient(135deg, var(--light-gray), #e9ecef);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid var(--border-gray);
+        }
+
+        .live-updates::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .live-updates::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 3px;
+        }
+
+        .live-updates::-webkit-scrollbar-thumb {
+            background: var(--primary-maroon);
+            border-radius: 3px;
+        }
+
+        .update-item {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(128, 0, 32, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideIn 0.3s ease;
+        }
+
+        .update-item:last-child {
+            border-bottom: none;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .update-time {
+            font-weight: bold;
+            color: var(--primary-maroon);
+            min-width: 40px;
+            font-size: 0.9em;
+        }
+
+        .lineup-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .lineup-section {
+            background: linear-gradient(135deg, var(--light-gray), #e9ecef);
+            border-radius: 15px;
+            padding: 20px;
+            border: 2px solid var(--border-gray);
+            transition: var(--transition);
+        }
+
+        .lineup-section:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .lineup-section h3 {
+            color: var(--primary-maroon);
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .player-list {
+            list-style: none;
+        }
+
+        .player-item {
+            background: white;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .player-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+
+        .player-number {
+            background: var(--primary-maroon);
+            color: white;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9em;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .player-stats {
+            background: white;
+            border: 2px solid var(--border-gray);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .player-stats::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-maroon), var(--primary-black));
+        }
+
+        .player-stats:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .player-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: var(--primary-maroon);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--light-gray);
+            transition: var(--transition);
+        }
+
+        .stat-row:hover {
+            background: rgba(128, 0, 32, 0.05);
+            padding-left: 5px;
+        }
+
+        .stat-row:last-child {
+            border-bottom: none;
+        }
+
+        .stat-row strong {
+            color: var(--primary-maroon);
+            font-weight: bold;
+        }
+
+        .announcement-card {
+            background: linear-gradient(135deg, var(--primary-maroon), var(--primary-black));
+            color: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .announcement-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            transform: rotate(45deg);
+        }
+
+        .announcement-card:hover {
+            transform: translateY(-3px) scale(1.02);
+        }
+
+        .announcement-date {
+            font-size: 0.9em;
+            opacity: 0.8;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .announcement-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .dress-code {
+            background: white;
+            border: 3px solid var(--primary-maroon);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .dress-code:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary-black);
+        }
+
+        .color-swatches {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .color-swatch {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 3px solid var(--border-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.8em;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: var(--transition);
+        }
+
+        .color-swatch:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .admin-panel {
+            display: none;
+            background: linear-gradient(135deg, var(--light-gray), #e9ecef);
+            border: 2px solid var(--primary-maroon);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .admin-panel.active {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .admin-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            color: var(--primary-maroon);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 12px 15px;
+            border: 2px solid var(--border-gray);
+            border-radius: 10px;
+            font-size: 1em;
+            font-family: inherit;
+            transition: var(--transition);
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-maroon);
+            box-shadow: 0 0 0 3px rgba(128, 0, 32, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary-maroon), var(--primary-black));
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--success-green);
+            color: white;
+        }
+
+        .btn-warning {
+            background: var(--warning-yellow);
+            color: var(--primary-black);
+        }
+
+        .btn-danger {
+            background: var(--danger-red);
+            color: white;
+        }
+
+        .schedule-item {
+            background: white;
+            border-left: 5px solid var(--primary-maroon);
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 0 15px 15px 0;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .schedule-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+            background: linear-gradient(to bottom, var(--primary-maroon), var(--primary-black));
+        }
+
+        .schedule-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .schedule-date {
+            font-weight: bold;
+            color: var(--primary-maroon);
+            font-size: 1.2em;
+            margin-bottom: 8px;
+        }
+
+        .schedule-details {
+            margin-top: 10px;
+            color: var(--primary-black);
+            line-height: 1.6;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: var(--primary-maroon);
+            font-size: 1.2em;
+        }
+
+        .loading::after {
+            content: '';
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid var(--primary-maroon);
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s ease-in-out infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .message {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-weight: 500;
+            position: relative;
+            animation: slideIn 0.3s ease;
+        }
+
+        .error-message {
+            background: linear-gradient(135deg, var(--danger-red), #c82333);
+            color: white;
+            border-left: 5px solid #a71e2a;
+        }
+
+        .success-message {
+            background: linear-gradient(135deg, var(--success-green), #1e7e34);
+            color: white;
+            border-left: 5px solid #155724;
+        }
+
+        .warning-message {
+            background: linear-gradient(135deg, var(--warning-yellow), #e0a800);
+            color: var(--primary-black);
+            border-left: 5px solid #b69500;
+        }
+
+        .offline-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--danger-red);
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-weight: bold;
+            z-index: 9999;
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        .offline-indicator.show {
+            transform: translateY(0);
+        }
+
+        .install-prompt {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, var(--primary-maroon), var(--primary-black));
+            color: white;
+            padding: 15px 20px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 1000;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .install-prompt.show {
+            display: flex;
+        }
+
+        .install-prompt .install-text {
+            flex: 1;
+            margin-right: 15px;
+        }
+
+        .install-prompt .install-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .install-prompt button {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .install-prompt .install-btn {
+            background: white;
+            color: var(--primary-maroon);
+        }
+
+        .install-prompt .dismiss-btn {
+            background: transparent;
+            color: white;
+            border: 1px solid white;
+        }
+
+        /* Mobile Optimizations */
+        @media (max-width: 768px) {
+            .container {
+                margin: 0;
+                border-radius: 0;
+            }
+
+            .header {
+                padding: 15px;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .admin-toggle {
+                position: relative;
+                margin-top: 15px;
+                display: block;
+            }
+
+            .match-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+
+            .team-logos {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .form-row {
+                flex-direction: column;
+            }
+
+            .nav-tabs {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+            }
+
+            .nav-tab {
+                min-width: 100px;
+                font-size: 0.9em;
+                padding: 12px 16px;
+            }
+
+            .tab-content {
+                padding: 15px;
+            }
+
+            .lineup-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .color-swatches {
+                gap: 15px;
+            }
+
+            .color-swatch {
+                width: 60px;
+                height: 60px;
+            }
+
+            .install-prompt {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .install-prompt .install-text {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+        }
+
+        /* Dark mode support */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --light-gray: #2a2a2a;
+                --border-gray: #444;
+                --primary-black: #0a0a0a;
+            }
+
+            .container {
+                background: #1a1a1a;
+                color: #f0f0f0;
+            }
+
+            .match-card,
+            .player-stats,
+            .dress-code,
+            .schedule-item {
+                background: #2a2a2a;
+                border-color: #444;
+                color: #f0f0f0;
+            }
+
+            .player-item {
+                background: #333;
+                color: #f0f0f0;
+            }
+
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                background: #333;
+                border-color: #555;
+                color: #f0f0f0;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .admin-panel,
+            .admin-toggle,
+            .nav-tabs {
+                display: none !important;
+            }
+
+            .container {
+                box-shadow: none;
+                background: white;
+            }
+
+            .tab-content {
+                display: block !important;
+            }
+
+            .match-card,
+            .player-stats {
+                break-inside: avoid;
+            }
+        }
+
+        /* High contrast mode */
+        @media (prefers-contrast: high) {
+            :root {
+                --primary-maroon: #000;
+                --primary-black: #000;
+                --border-gray: #000;
+            }
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .pulse,
+            .loading::after {
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="offline-indicator" class="offline-indicator">
+        📵 You're offline - Some features may be limited
+    </div>
+
+    <div id="install-prompt" class="install-prompt">
+        <div class="install-text">
+            📱 Install AAMU Soccer App for quick access and offline viewing!
+        </div>
+        <div class="install-buttons">
+            <button class="install-btn" onclick="installApp()">Install</button>
+            <button class="dismiss-btn" onclick="dismissInstallPrompt()">Later</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <h1>🐕 Alabama A&M Bulldogs</h1>
+            <div class="subtitle">Women's Soccer Team • SWAC League</div>
+            <button class="admin-toggle" onclick="toggleAdmin()" aria-label="Admin Login">
+                <span id="admin-btn-text">Admin Login</span>
+            </button>
+        </header>
+
+        <nav class="nav-tabs" role="tablist">
+            <button class="nav-tab active" onclick="showTab('live-matches')" role="tab" aria-selected="true">
+                🔴 Live & Upcoming
+            </button>
+            <button class="nav-tab" onclick="showTab('lineups')" role="tab">
+                👥 Lineups
+            </button>
+            <button class="nav-tab" onclick="showTab('schedule')" role="tab">
+                📅 Schedule
+            </button>
+            <button class="nav-tab" onclick="showTab('announcements')" role="tab">
+                📢 News
+            </button>
+            <button class="nav-tab" onclick="showTab('stats')" role="tab">
+                📊 Stats
+            </button>
+        </nav>
+
+        <!-- Admin Panel -->
+        <div id="admin-panel" class="admin-panel" role="region" aria-label="Admin Control Panel">
+            <h3>⚡ Admin Control Panel</h3>
+            <div class="admin-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="quick-action">Quick Action:</label>
+                        <select id="quick-action" aria-label="Select quick action">
+                            <option value="">Select Action</option>
+                            <option value="goal">⚽ Add Goal</option>
+                            <option value="yellow-card">🟨 Yellow Card</option>
+                            <option value="red-card">🟥 Red Card</option>
+                            <option value="substitution">🔄 Substitution</option>
+                            <option value="corner">📐 Corner Kick</option>
+                            <option value="announcement">📢 New Announcement</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="action-details">Player/Details:</label>
+                        <input type="text" id="action-details" placeholder="Player name, announcement text, etc." aria-label="Action details">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="match-minute">Minute:</label>
+                        <input type="number" id="match-minute" min="0" max="120" placeholder="45" aria-label="Match minute">
+                    </div>
+                    <div class="form-group">
+                        <label for="match-score">Update Score:</label>
+                        <input type="text" id="match-score" placeholder="2-1" pattern="[0-9]+-[0-9]+" aria-label="Match score">
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="executeQuickAction()">
+                    🚀 Execute Action
+                </button>
+            </div>
+        </div>
+
+        <!-- Live Matches Tab -->
+        <div id="live-matches" class="tab-content active" role="tabpanel">
+            <div id="current-match-container">
+                <div class="loading" id="loading-matches">Loading current match...</div>
+            </div>
+            
+            <div id="upcoming-matches-container">
+                <!-- Upcoming matches will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Lineups Tab -->
+        <div id="lineups" class="tab-content" role="tabpanel">
+            <h2 style="color: var(--primary-maroon); margin-bottom: 20px;">🏆 Current Match Lineup</h2>
+            <div id="lineup-container">
+                <div class="loading">Loading lineup...</div>
+            </div>
+        </div>
+
+        <!-- Schedule Tab -->
+        <div id="schedule" class="tab-content" role="tabpanel">
+            <h2 style="color: var(--primary-maroon); margin-bottom: 20px;">📅 2024 Season Schedule</h2>
+            <div id="schedule-container">
+                <div class="loading">Loading schedule...</div>
+            </div>
+        </div>
+
+        <!-- Announcements Tab -->
+        <div id="announcements" class="tab-content" role="tabpanel">
+            <div id="announcements-container">
+                <div class="loading">Loading announcements...</div>
+            </div>
+        </div>
+
+        <!-- Stats Tab -->
+        <div id="stats" class="tab-content" role="tabpanel">
+            <h2 style="color: var(--primary-maroon); margin-bottom: 20px;">📊 2024 Season Player Statistics</h2>
+            <div id="stats-container">
+                <div class="loading">Loading player statistics...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Application State
+        let isAdminMode = false;
+        let currentTab = 'live-matches';
+        let socket = null;
+        let adminToken = null;
+        let currentMatchId = null;
+        let deferredPrompt = null;
+
+        // Initialize Application
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🏈 AAMU Soccer App Initializing...');
+            
+            // Register service worker
+            registerServiceWorker();
+            
+            // Check for stored admin token
+            checkAdminSession();
+            
+            // Initialize WebSocket connection
+            initializeWebSocket();
+            
+            // Load initial data
+            loadCurrentMatch();
+            loadUpcomingMatches();
+            loadLineup();
+            loadSchedule();
+            loadAnnouncements();
+            loadPlayerStats();
+            
+            // Setup PWA install prompt
+            setupPWAInstall();
+            
+            // Setup offline detection
+            setupOfflineDetection();
+            
+            // Setup keyboard shortcuts
+            setupKeyboardShortcuts();
+            
+            // Request notification permission
+            requestNotificationPermission();
+            
+            console.log('✅ AAMU Soccer App Initialized');
+        });
+
+        // Service Worker Registration
+        async function registerServiceWorker() {
+            if ('serviceWorker' in navigator) {
+                try {
+                    const registration = await navigator.serviceWorker.register('/sw.js');
+                    console.log('✅ Service Worker registered successfully');
+                    
+                    // Listen for updates
+                    registration.addEventListener('updatefound', () => {
+                        const newWorker = registration.installing;
+                        newWorker.addEventListener('statechange', () => {
+                            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                showUpdateAvailable();
+                            }
+                        });
+                    });
+                } catch (error) {
+                    console.error('❌ Service Worker registration failed:', error);
+                }
+            }
+        }
+
+        // WebSocket Initialization
+        function initializeWebSocket() {
+            try {
+                const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+                const wsUrl = `${protocol}//${window.location.host}`;
+                socket = io(wsUrl);
+
+                socket.on('connect', () => {
+                    console.log('🔌 WebSocket connected');
+                    if (currentMatchId) {
+                        socket.emit('join-match', currentMatchId);
+                    }
+                });
+
+                socket.on('disconnect', () => {
+                    console.log('🔌 WebSocket disconnected');
+                    showMessage('Connection lost. Trying to reconnect...', 'warning');
+                });
+
+                socket.on('live-update', (update) => {
+                    console.log('📡 Live update received:', update);
+                    addLiveUpdate(update);
+                    showNotification('AAMU Soccer Update', update.description);
+                });
+
+                socket.on('score-update', (update) => {
+                    console.log('⚽ Score update received:', update);
+                    updateScore(update.homeScore, update.awayScore);
+                });
+
+                socket.on('status-update', (update) => {
+                    console.log('📊 Status update received:', update);
+                    updateMatchStatus(update.status, update.currentMinute);
+                });
+
+                socket.on('new-announcement', (announcement) => {
+                    console.log('📢 New announcement received:', announcement);
+                    addAnnouncementToUI(announcement);
+                    showNotification('New Announcement', announcement.title);
+                });
+
+            } catch (error) {
+                console.error('❌ WebSocket initialization failed:', error);
+            }
+        }
+
+        // Tab Management
+        function showTab(tabName) {
+            // Update URL without page reload
+            history.pushState({}, '', `#${tabName}`);
+            
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+                content.setAttribute('aria-hidden', 'true');
+            });
+            
+            // Remove active class from all nav tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+                tab.setAttribute('aria-selected', 'false');
+            });
+            
+            // Show selected tab content
+            const selectedTab = document.getElementById(tabName);
+            if (selectedTab) {
+                selectedTab.classList.add('active');
+                selectedTab.setAttribute('aria-hidden', 'false');
+            }
+            
+            // Add active class to clicked nav tab
+            const activeNavTab = event?.target || document.querySelector(`[onclick="showTab('${tabName}')"]`);
+            if (activeNavTab) {
+                activeNavTab.classList.add('active');
+                activeNavTab.setAttribute('aria-selected', 'true');
+            }
+            
+            currentTab = tabName;
+            
+            // Track page view
+            trackEvent('Navigation', 'tab_view', tabName);
+            
+            // Load tab-specific data if needed
+            if (tabName === 'stats' && !document.getElementById('stats-container').hasChildNodes()) {
+                loadPlayerStats();
+            }
+        }
+
+        // Admin Panel Management
+        async function toggleAdmin() {
+            const panel = document.getElementById('admin-panel');
+            const btnText = document.getElementById('admin-btn-text');
+            
+            if (isAdminMode) {
+                // Logout
+                isAdminMode = false;
+                adminToken = null;
+                localStorage.removeItem('adminToken');
+                panel.classList.remove('active');
+                btnText.textContent = 'Admin Login';
+                showMessage('Logged out successfully!', 'success');
+            } else {
+                // Login
+                const username = prompt('Enter admin username:');
+                if (!username) return;
+                
+                const password = prompt('Enter admin password:');
+                if (!password) return;
+                
+                try {
+                    const response = await fetch('/api/admin/login', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ username, password })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (response.ok) {
+                        isAdminMode = true;
+                        adminToken = data.token;
+                        localStorage.setItem('adminToken', adminToken);
+                        panel.classList.add('active');
+                        btnText.textContent = 'Logout';
+                        showMessage('Admin login successful!', 'success');
+                    } else {
+                        showMessage(data.error || 'Login failed!', 'error');
+                    }
+                } catch (error) {
+                    console.error('Login error:', error);
+                    showMessage('Login failed. Please try again.', 'error');
+                }
+            }
+        }
+
+        // Check for existing admin session
+        function checkAdminSession() {
+            const storedToken = localStorage.getItem('adminToken');
+            if (storedToken) {
+                // Verify token with server
+                fetch('/api/admin/verify', {
+                    headers: {
+                        'Authorization': `Bearer ${storedToken}`
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.valid) {
+                        isAdminMode = true;
+                        adminToken = storedToken;
+                        document.getElementById('admin-panel').classList.add('active');
+                        document.getElementById('admin-btn-text').textContent = 'Logout';
+                    } else {
+                        localStorage.removeItem('adminToken');
+                    }
+                })
+                .catch(() => {
+                    localStorage.removeItem('adminToken');
+                });
+            }
+        }
+
+        // Execute Quick Admin Actions
+        async function executeQuickAction() {
+            if (!isAdminMode || !adminToken) {
+                showMessage('Please login as admin first!', 'error');
+                return;
+            }
+
+            const action = document.getElementById('quick-action').value;
+            const details = document.getElementById('action-details').value;
+            const minute = document.getElementById('match-minute').value;
+            const scoreInput = document.getElementById('match-score').value;
+
+            if (!action) {
+                showMessage('Please select an action!', 'error');
+                return;
+            }
+
+            if (!details && action !== 'announcement') {
+                showMessage('Please provide details!', 'error');
+                return;
+            }
+
+            try {
+                // Handle score updates
+                if (scoreInput && currentMatchId) {
+                    const [homeScore, awayScore] = scoreInput.split('-').map(s => parseInt(s.trim()));
+                    if (!isNaN(homeScore) && !isNaN(awayScore)) {
+                        await updateMatchScore(homeScore, awayScore);
+                    }
+                }
+
+                // Handle live updates
+                if (action !== 'announcement' && currentMatchId) {
+                    const updateData = {
+                        matchId: currentMatchId,
+                        minute: parseInt(minute) || 0,
+                        eventType: action,
+                        description: details,
+                        playerName: details
+                    };
+
+                    const response = await fetch('/api/admin/live-update', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${adminToken}`
+                        },
+                        body: JSON.stringify(updateData)
+                    });
+
+                    const result = await response.json();
+                    
+                    if (response.ok) {
+                        showMessage('Update added successfully!', 'success');
+                        clearAdminForm();
+                    } else {
+                        showMessage(result.error || 'Failed to add update', 'error');
+                    }
+                } else if (action === 'announcement') {
+                    // Handle announcements
+                    const announcementData = {
+                        title: 'Team Update',
+                        content: details,
+                        type: 'general'
+                    };
+
+                    const response = await fetch('/api/admin/announcement', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${adminToken}`
+                        },
+                        body: JSON.stringify(announcementData)
+                    });
+
+                    const result = await response.json();
+                    
+                    if (response.ok) {
+                        showMessage('Announcement added successfully!', 'success');
+                        clearAdminForm();
+                        loadAnnouncements(); // Reload announcements
+                    } else {
+                        showMessage(result.error || 'Failed to add announcement', 'error');
+                    }
+                }
+            } catch (error) {
+                console.error('Action execution error:', error);
+                showMessage('Failed to execute action. Please try again.', 'error');
+            }
+        }
+
+        // Update match score
+        async function updateMatchScore(homeScore, awayScore) {
+            try {
+                const response = await fetch('/api/admin/update-score', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${adminToken}`
+                    },
+                    body: JSON.stringify({
+                        matchId: currentMatchId,
+                        homeScore,
+                        awayScore
+                    })
+                });
+
+                if (response.ok) {
+                    updateScore(homeScore, awayScore);
+                } else {
+                    const error = await response.json();
+                    throw new Error(error.message);
+                }
+            } catch (error) {
+                console.error('Score update error:', error);
+                throw error;
+            }
+        }
+
+        // Clear admin form
+        function clearAdminForm() {
+            document.getElementById('quick-action').value = '';
+            document.getElementById('action-details').value = '';
+            document.getElementById('match-minute').value = '';
+            document.getElementById('match-score').value = '';
+        }
+
+        // Load current match data
+        async function loadCurrentMatch() {
+            try {
+                const response = await fetch('/api/matches/current');
+                const match = await response.json();
+                
+                if (match && match.id) {
+                    currentMatchId = match.id;
+                    renderCurrentMatch(match);
+                    
+                    // Join match room for live updates
+                    if (socket && socket.connected) {
+                        socket.emit('join-match', match.id);
+                    }
+                } else {
+                    renderNoCurrentMatch();
+                }
+            } catch (error) {
+                console.error('Error loading current match:', error);
+                showMessage('Failed to load current match', 'error');
+            }
+        }
+
+        // Render current match
+        function renderCurrentMatch(match) {
+            const container = document.getElementById('current-match-container');
+            const isLive = match.status === 'live';
+            const statusClass = `status-${match.status}`;
+            const statusText = isLive ? `LIVE - ${match.current_minute}'` : 
+                              match.status === 'upcoming' ? `${formatMatchDate(match.match_date)}` : 
+                              'FINISHED';
+
+            container.innerHTML = `
+                <div class="match-card">
+                    <div class="match-header">
+                        <div class="team-logos">
+                            <div class="logo">${match.home_team}</div>
+                            <div class="score" id="current-score">${match.home_score} - ${match.away_score}</div>
+                            <div class="logo">${match.away_team}</div>
+                        </div>
+                        <div class="match-status ${statusClass}" id="match-status">${statusText}</div>
+                    </div>
+                    <div class="match-details">
+                        <strong>📍 ${match.venue} ${match.is_home ? '(Home)' : '(Away)'}</strong><br>
+                        <span>📅 ${formatMatchDate(match.match_date)} • ${match.competition || 'SWAC Conference'}</span>
+                    </div>
+                    ${match.live_updates && match.live_updates.length > 0 ? `
+                        <div class="live-updates" id="live-updates">
+                            ${match.live_updates.map(update => `
+                                <div class="update-item">
+                                    <span class="update-time">${update.minute}'</span>
+                                    <span>${getEventEmoji(update.event_type)} ${update.description}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        // Render no current match state
+        function renderNoCurrentMatch() {
+            const container = document.getElementById('current-match-container');
+            container.innerHTML = `
+                <div class="match-card">
+                    <div style="text-align: center; padding: 40px;">
+                        <h3 style="color: var(--primary-maroon); margin-bottom: 15px;">No Current Match</h3>
+                        <p>Check back soon for live updates on our next game!</p>
+                        <p style="margin-top: 10px;">🐕 Go Bulldogs!</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Load upcoming matches
+        async function loadUpcomingMatches() {
+            try {
+                const response = await fetch('/api/matches/schedule');
+                const matches = await response.json();
+                
+                const upcomingMatches = matches
+                    .filter(match => match.status === 'upcoming')
+                    .slice(0, 3);
+                
+                renderUpcomingMatches(upcomingMatches);
+            } catch (error) {
+                console.error('Error loading upcoming matches:', error);
+            }
+        }
+
+        // Render upcoming matches
+        function renderUpcomingMatches(matches) {
+            const container = document.getElementById('upcoming-matches-container');
+            
+            if (matches.length === 0) {
+                container.innerHTML = '';
+                return;
+            }
+
+            container.innerHTML = `
+                <h3 style="color: var(--primary-maroon); margin: 30px 0 20px 0;">🔜 Upcoming Matches</h3>
+                ${matches.map(match => `
+                    <div class="match-card">
+                        <div class="match-header">
+                            <div class="team-logos">
+                                <div class="logo">${match.home_team}</div>
+                                <div class="score">vs</div>
+                                <div class="logo">${match.away_team}</div>
+                            </div>
+                            <div class="match-status status-upcoming">${formatMatchDate(match.match_date)}</div>
+                        </div>
+                        <div class="match-details">
+                            <strong>${match.is_home ? '🏠' : '🛣️'} ${match.venue}</strong><br>
+                            <span>📅 ${formatFullMatchDate(match.match_date)} • ${match.competition || 'SWAC Conference'}</span>
+                        </div>
+                    </div>
+                `).join('')}
+            `;
+        }
+
+        // Load and render lineup
+        async function loadLineup() {
+            try {
+                if (!currentMatchId) {
+                    document.getElementById('lineup-container').innerHTML = `
+                        <div style="text-align: center; padding: 40px;">
+                            <p>No current match lineup available</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const response = await fetch(`/api/matches/${currentMatchId}/lineup`);
+                const data = await response.json();
+                } catch (error) {
+        console.error("Error loading lineup:", error);
+    }
+}
