@@ -1097,7 +1097,7 @@
             </div>
         </div>
     </div>
-
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
     <script>
         // Application State
         let isAdminMode = false;
@@ -1164,6 +1164,436 @@
                 }
             }
         }
+
+        // Missing Helper Functions for AAMU Soccer App
+
+// PWA Installation Setup
+function setupPWAInstall() {
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        
+        // Show install button if it exists
+        const installBtn = document.getElementById('install-btn');
+        if (installBtn) {
+            installBtn.style.display = 'block';
+            installBtn.addEventListener('click', async () => {
+                if (deferredPrompt) {
+                    deferredPrompt.prompt();
+                    const { outcome } = await deferredPrompt.userChoice;
+                    console.log(`PWA install prompt outcome: ${outcome}`);
+                    deferredPrompt = null;
+                    installBtn.style.display = 'none';
+                }
+            });
+        }
+    });
+
+    window.addEventListener('appinstalled', () => {
+        console.log('✅ PWA installed successfully');
+        showMessage('App installed successfully!', 'success');
+    });
+}
+
+// Offline Detection Setup
+function setupOfflineDetection() {
+    window.addEventListener('online', () => {
+        showMessage('Connection restored!', 'success');
+        // Reload current match data when back online
+        loadCurrentMatch();
+    });
+
+    window.addEventListener('offline', () => {
+        showMessage('You are now offline. Some features may be limited.', 'warning');
+    });
+}
+
+// Keyboard Shortcuts Setup
+function setupKeyboardShortcuts() {
+    document.addEventListener('keydown', (e) => {
+        // Only handle shortcuts when not typing in inputs
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        
+        if (e.ctrlKey || e.metaKey) {
+            switch(e.key) {
+                case '1':
+                    e.preventDefault();
+                    showTab('live-matches');
+                    break;
+                case '2':
+                    e.preventDefault();
+                    showTab('schedule');
+                    break;
+                case '3':
+                    e.preventDefault();
+                    showTab('lineup');
+                    break;
+                case '4':
+                    e.preventDefault();
+                    showTab('stats');
+                    break;
+                case '5':
+                    e.preventDefault();
+                    showTab('news');
+                    break;
+            }
+        }
+    });
+}
+
+// Notification Permission Request
+async function requestNotificationPermission() {
+    if ('Notification' in window && 'serviceWorker' in navigator) {
+        if (Notification.permission === 'default') {
+            const permission = await Notification.requestPermission();
+            console.log(`Notification permission: ${permission}`);
+        }
+    }
+}
+
+// Show Update Available Notification
+function showUpdateAvailable() {
+    const updateBanner = document.createElement('div');
+    updateBanner.className = 'update-banner';
+    updateBanner.innerHTML = `
+        <div class="update-content">
+            <span>🔄 App update available!</span>
+            <button onclick="updateApp()" class="update-btn">Update Now</button>
+            <button onclick="dismissUpdate()" class="dismiss-btn">×</button>
+        </div>
+    `;
+    document.body.appendChild(updateBanner);
+}
+
+// Update App Function
+function updateApp() {
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.ready.then(registration => {
+            if (registration.waiting) {
+                registration.waiting.postMessage({ type: 'SKIP_WAITING' });
+                window.location.reload();
+            }
+        });
+    }
+}
+
+// Dismiss Update Notification
+function dismissUpdate() {
+    const updateBanner = document.querySelector('.update-banner');
+    if (updateBanner) {
+        updateBanner.remove();
+    }
+}
+
+// Show Message Function
+function showMessage(message, type = 'info') {
+    const messageContainer = document.getElementById('message-container') || createMessageContainer();
+    
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `message message-${type}`;
+    messageDiv.innerHTML = `
+        <span>${message}</span>
+        <button onclick="this.parentElement.remove()" style="background: none; border: none; color: inherit; cursor: pointer; float: right;">&times;</button>
+    `;
+    
+    messageContainer.appendChild(messageDiv);
+    
+    // Auto remove after 5 seconds
+    setTimeout(() => {
+        if (messageDiv.parentElement) {
+            messageDiv.remove();
+        }
+    }, 5000);
+}
+
+// Create Message Container if it doesn't exist
+function createMessageContainer() {
+    const container = document.createElement('div');
+    container.id = 'message-container';
+    container.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 10000;
+        max-width: 300px;
+    `;
+    document.body.appendChild(container);
+    return container;
+}
+
+// Add Live Update to UI
+function addLiveUpdate(update) {
+    const liveUpdatesContainer = document.getElementById('live-updates');
+    if (liveUpdatesContainer) {
+        const updateDiv = document.createElement('div');
+        updateDiv.className = 'update-item';
+        updateDiv.innerHTML = `
+            <span class="update-time">${update.minute}'</span>
+            <span>${getEventEmoji(update.eventType)} ${update.description}</span>
+        `;
+        liveUpdatesContainer.insertBefore(updateDiv, liveUpdatesContainer.firstChild);
+    }
+}
+
+// Show Push Notification
+function showNotification(title, body) {
+    if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+            new Notification(title, {
+                body: body,
+                icon: '/images/icon-192x192.png',
+                badge: '/images/badge-72x72.png',
+                tag: 'aamu-soccer'
+            });
+        } catch (error) {
+            console.error('Error showing notification:', error);
+        }
+    }
+}
+
+// Update Score in UI
+function updateScore(homeScore, awayScore) {
+    const scoreElement = document.getElementById('current-score');
+    if (scoreElement) {
+        scoreElement.textContent = `${homeScore} - ${awayScore}`;
+    }
+}
+
+// Update Match Status in UI
+function updateMatchStatus(status, currentMinute) {
+    const statusElement = document.getElementById('match-status');
+    if (statusElement) {
+        statusElement.className = `match-status status-${status}`;
+        
+        if (status === 'live' && currentMinute) {
+            statusElement.textContent = `LIVE - ${currentMinute}'`;
+        } else if (status === 'finished') {
+            statusElement.textContent = 'FINISHED';
+        } else if (status === 'upcoming') {
+            statusElement.textContent = 'UPCOMING';
+        }
+    }
+}
+
+// Get Event Emoji for Live Updates
+function getEventEmoji(eventType) {
+    const eventEmojis = {
+        'goal': '⚽',
+        'yellow_card': '🟨',
+        'red_card': '🟥',
+        'substitution': '🔄',
+        'corner': '🚩',
+        'free_kick': '🦵',
+        'penalty': '🎯',
+        'offside': '🚫',
+        'injury': '🏥',
+        'kick_off': '🏁',
+        'half_time': '⏰',
+        'full_time': '⏹️',
+        'default': '📝'
+    };
+    return eventEmojis[eventType] || eventEmojis.default;
+}
+
+// Load Schedule Data
+async function loadSchedule() {
+    try {
+        const response = await fetch('/api/matches/schedule');
+        const matches = await response.json();
+        renderSchedule(matches);
+    } catch (error) {
+        console.error('Error loading schedule:', error);
+        document.getElementById('schedule-container').innerHTML = `
+            <div style="text-align: center; padding: 40px;">
+                <p>Failed to load schedule. Please try again later.</p>
+            </div>
+        `;
+    }
+}
+
+// Render Schedule
+function renderSchedule(matches) {
+    const container = document.getElementById('schedule-container');
+    if (!container) return;
+    
+    if (matches.length === 0) {
+        container.innerHTML = `
+            <div style="text-align: center; padding: 40px;">
+                <p>No scheduled matches found.</p>
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = `
+        <div class="schedule-grid">
+            ${matches.map(match => `
+                <div class="schedule-match-card status-${match.status}">
+                    <div class="schedule-date">${formatMatchDate(match.match_date)}</div>
+                    <div class="schedule-teams">
+                        <span class="home-team">${match.home_team}</span>
+                        <span class="vs">vs</span>
+                        <span class="away-team">${match.away_team}</span>
+                    </div>
+                    <div class="schedule-details">
+                        <div class="venue">${match.venue}</div>
+                        <div class="competition">${match.competition || 'SWAC Conference'}</div>
+                    </div>
+                    ${match.status === 'finished' ? `
+                        <div class="final-score">${match.home_score} - ${match.away_score}</div>
+                    ` : ''}
+                </div>
+            `).join('')}
+        </div>
+    `;
+}
+
+// Load Announcements
+async function loadAnnouncements() {
+    try {
+        const response = await fetch('/api/announcements');
+        const announcements = await response.json();
+        renderAnnouncements(announcements);
+    } catch (error) {
+        console.error('Error loading announcements:', error);
+        document.getElementById('news-container').innerHTML = `
+            <div style="text-align: center; padding: 40px;">
+                <p>Failed to load announcements. Please try again later.</p>
+            </div>
+        `;
+    }
+}
+
+// Render Announcements
+function renderAnnouncements(announcements) {
+    const container = document.getElementById('news-container');
+    if (!container) return;
+    
+    if (announcements.length === 0) {
+        container.innerHTML = `
+            <div style="text-align: center; padding: 40px;">
+                <p>No announcements at this time.</p>
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = announcements.map(announcement => `
+        <div class="announcement-card">
+            <div class="announcement-header">
+                <h3>${announcement.title}</h3>
+                <span class="announcement-date">${formatAnnouncementDate(announcement.created_at)}</span>
+            </div>
+            <div class="announcement-content">${announcement.content}</div>
+            <div class="announcement-type type-${announcement.type}">${announcement.type.toUpperCase()}</div>
+        </div>
+    `).join('');
+}
+
+// Add Announcement to UI
+function addAnnouncementToUI(announcement) {
+    const container = document.getElementById('news-container');
+    if (container) {
+        const announcementDiv = document.createElement('div');
+        announcementDiv.className = 'announcement-card';
+        announcementDiv.innerHTML = `
+            <div class="announcement-header">
+                <h3>${announcement.title}</h3>
+                <span class="announcement-date">${formatAnnouncementDate(announcement.created_at)}</span>
+            </div>
+            <div class="announcement-content">${announcement.content}</div>
+            <div class="announcement-type type-${announcement.type}">${announcement.type.toUpperCase()}</div>
+        `;
+        container.insertBefore(announcementDiv, container.firstChild);
+    }
+}
+
+// Load Player Stats
+async function loadPlayerStats() {
+    try {
+        const response = await fetch('/api/players/stats');
+        const stats = await response.json();
+        renderPlayerStats(stats);
+    } catch (error) {
+        console.error('Error loading player stats:', error);
+        document.getElementById('stats-container').innerHTML = `
+            <div style="text-align: center; padding: 40px;">
+                <p>Failed to load player statistics. Please try again later.</p>
+            </div>
+        `;
+    }
+}
+
+// Render Player Stats
+function renderPlayerStats(stats) {
+    const container = document.getElementById('stats-container');
+    if (!container) return;
+    
+    if (!stats || stats.length === 0) {
+        container.innerHTML = `
+            <div style="text-align: center; padding: 40px;">
+                <p>No player statistics available.</p>
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = `
+        <div class="stats-grid">
+            ${stats.map(player => `
+                <div class="player-stat-card">
+                    <div class="player-name">${player.name}</div>
+                    <div class="player-position">${player.position}</div>
+                    <div class="player-stats">
+                        <div class="stat">
+                            <span class="stat-label">Goals</span>
+                            <span class="stat-value">${player.goals || 0}</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Assists</span>
+                            <span class="stat-value">${player.assists || 0}</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Appearances</span>
+                            <span class="stat-value">${player.appearances || 0}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('')}
+        </div>
+    `;
+}
+
+// Format Full Match Date
+function formatFullMatchDate(dateString) {
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-US', {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+    });
+}
+
+// Format Announcement Date
+function formatAnnouncementDate(dateString) {
+    const date = new Date(dateString);
+    const now = new Date();
+    const diffTime = Math.abs(now - date);
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    
+    if (diffDays === 1) {
+        return 'Yesterday';
+    } else if (diffDays < 7) {
+        return `${diffDays} days ago`;
+    } else {
+        return date.toLocaleDateString('en-US', {
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric'
+        });
+    }
+}
 
         // WebSocket Initialization
         function initializeWebSocket() {
@@ -1243,15 +1673,14 @@
             }
             
             currentTab = tabName;
-            
-            // Track page view
-            trackEvent('Navigation', 'tab_view', tabName);
+        
             
             // Load tab-specific data if needed
             if (tabName === 'stats' && !document.getElementById('stats-container').hasChildNodes()) {
                 loadPlayerStats();
             }
         }
+        
 
         // Admin Panel Management
         async function toggleAdmin() {
@@ -1265,7 +1694,7 @@
                 localStorage.removeItem('adminToken');
                 panel.classList.remove('active');
                 btnText.textContent = 'Admin Login';
-                showMessage('Logged out successfully!', 'success');
+                alert('Logged out successfully!', 'success');
             } else {
                 // Login
                 const username = prompt('Enter admin username:');
@@ -1327,6 +1756,21 @@
                     localStorage.removeItem('adminToken');
                 });
             }
+        }
+        // Helper function to format a match date
+        function formatMatchDate(dateString) {
+            const date = new Date(dateString);
+
+            // Example output: "Sat, Aug 31, 2025 - 7:30 PM"
+            return date.toLocaleString('en-US', {
+                weekday: 'short',  // e.g., Sat
+                month: 'short',    // e.g., Aug
+                day: 'numeric',    // e.g., 31
+                year: 'numeric',   // e.g., 2025
+                hour: 'numeric',   // e.g., 7
+                minute: '2-digit', // e.g., 30
+                hour12: true       // use 12-hour clock
+            });
         }
 
         // Execute Quick Admin Actions
@@ -1591,6 +2035,9 @@
                 const response = await fetch(`/api/matches/${currentMatchId}/lineup`);
                 const data = await response.json();
                 } catch (error) {
-        console.error("Error loading lineup:", error);
-    }
-}
+                    console.error("Error loading lineup:", error);
+                    }
+        }
+    </script>
+</body>
+</html>

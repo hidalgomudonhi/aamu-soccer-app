@@ -129,6 +129,17 @@ router.post('/live-update', authenticateAdmin, async (req, res) => {
             timestamp: new Date().toISOString()
         });
         
+        io.emit('live-update', {
+            id: result.id,
+            matchId,
+            minute,
+            eventType,
+            description,
+            playerId,
+            playerName,
+            timestamp: new Date().toISOString()
+        });
+        
         res.json({ 
             id: result.id, 
             message: 'Live update added successfully' 

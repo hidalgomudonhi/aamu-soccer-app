@@ -99,7 +99,7 @@ async function networkFirstStrategy(request) {
         const networkResponse = await fetch(request);
         
         // If successful, cache the response
-        if (networkResponse.ok) {
+        if (networkResponse.ok && request.method === "GET") {
             const cache = await caches.open(DYNAMIC_CACHE);
             cache.put(request, networkResponse.clone());
         }

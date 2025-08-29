@@ -26,17 +26,20 @@ const io = socketIo(server, {
 
 // Middleware
 app.use(compression());
-app.use(helmet({
+app.use(
+  helmet({
     contentSecurityPolicy: {
-        directives: {
-            defaultSrc: ["'self'"],
-            styleSrc: ["'self'", "'unsafe-inline'"],
-            scriptSrc: ["'self'", "'unsafe-inline'"],
-            imgSrc: ["'self'", "data:", "https:", "blob:"],
-            connectSrc: ["'self'", "ws:", "wss:"]
-        },
+      directives: {
+        "default-src": ["'self'"],
+        "style-src": ["'self'", "'unsafe-inline'"],
+        "script-src": ["'self'", "'unsafe-inline'"],
+        "script-src-attr": ["'unsafe-inline'"],   
+        "img-src": ["'self'", "data:", "https:", "blob:"],
+        "connect-src": ["'self'", "ws:", "wss:"],
+      },
     },
-}));
+  })
+);
 
 app.use(cors());
 app.use(morgan('combined'));
